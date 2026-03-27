@@ -1,0 +1,22 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  assetsInclude: ['**/*.mp4', '**/*.jpg', '**/*.png'],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: undefined,
+        assetFileNames: (assetInfo) => {
+          // Garder les noms originaux pour les médias
+          if (assetInfo.name && assetInfo.name.match(/\.(mp4|jpg|png)$/)) {
+            return assetInfo.name;
+          }
+          return 'assets/[name].[hash][extname]';
+        },
+      },
+    },
+  },
+})
